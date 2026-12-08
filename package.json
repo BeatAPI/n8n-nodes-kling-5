@@ -1,0 +1,48 @@
+{
+  "name": "n8n-nodes-kling-5",
+  "version": "1.0.0",
+  "description": "n8n community node for Kling 5 via BeatAPI (kling-v4): Kling 5 watchlist integration running today on BeatAPI live Kling v4 & v4 Flash (3–30s 1080p video, up to 10 keyframes, native audio).",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "kling-5",
+    "kling-5-api",
+    "kling-v4",
+    "kling-ai",
+    "ai-video-generation",
+    "text-to-video",
+    "image-to-video",
+    "beatapi"
+  ],
+  "license": "MIT",
+  "homepage": "https://beatapi.io/kling-v4-api",
+  "author": {
+    "name": "BeatAPI",
+    "email": "support@beatapi.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BeatAPI/n8n-nodes-kling-5.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc --noEmit"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/BeatApiApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/BeatApiKling5/BeatApiKling5.node.js"
+    ]
+  },
+  "devDependencies": {
+    "n8n-workflow": "^1.82.0",
+    "typescript": "^5.8.2"
+  }
+}
