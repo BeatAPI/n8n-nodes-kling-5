@@ -16,7 +16,7 @@ Automate **Kling 5.0 / Kling 5** (`kling-v4`) generation pipelines directly insi
 
 - **Live Model Page & Playground:** [beatapi.io/kling-v4-api](https://beatapi.io/kling-v4-api)
 - **All BeatAPI Models:** [beatapi.io/models](https://beatapi.io/models)
-- **Get a BeatAPI API Key:** [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys)
+- **Get a BeatAPI API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)
 
 ## Architecture
 
@@ -57,12 +57,15 @@ npm install /path/to/n8n-nodes-kling-5
 
 ## Credentials Setup
 
-1. Create a BeatAPI API key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys).
+1. Create a BeatAPI API key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys).
 2. In n8n, go to **Credentials → New Credential → BeatAPI API**.
 3. Paste your Bearer API key (Gateway Base URL defaults to `https://api.beatapi.io`).
 4. Click **Test** — n8n verifies the credential live against `GET /v1/usage`.
 
-## Ready-to-Import n8n Workflow
+## Ready-to-Import n8n Workflows
+
+- **Zero-Install Native HTTP Workflow (n8n Cloud & Self-Hosted):** Import [`workflows/kling-5-native-http-workflow.json`](workflows/kling-5-native-http-workflow.json) with standard **HTTP Bearer Auth** credentials and built-in retry/polling.
+- **Community Node Template:**
 
 Import [`workflows/quickstart-workflow.json`](workflows/quickstart-workflow.json) directly inside n8n (**Workflows → Import from File**), select your **BeatAPI API** credential, and click **Execute Workflow**.
 
@@ -116,7 +119,7 @@ Live `kling-v4` stands out for **physical motion realism**, **up to 10 keyframe 
 
 | HTTP Status | Meaning | How to Fix |
 | --- | --- | --- |
-| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/api-keys](https://beatapi.io/dashboard/api-keys). |
+| `401 Unauthorized` | Missing or invalid `BEATAPI_API_KEY` | Generate or rotate your Bearer key at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys). |
 | `402 Payment Required` | Insufficient USD balance for selected tier | Top up your BeatAPI balance; failed jobs are refunded automatically. |
 | `413 / 415` | Upload file exceeds size limit or unsupported MIME | Keep images/audio ≤ 50 MB and videos ≤ 100 MB; send raw bytes with exact `Content-Type` & `Content-Length`. |
 | `422 Unprocessable Entity` | Parameter outside live model contract | Do not send `aspect_ratio` alongside `images` on Kling v4; verify duration/resolution bounds. |
@@ -145,6 +148,8 @@ Yes. Leave **Wait Until Completed** enabled to poll `GET /v1/tasks/{task_id}` re
 
 ## Related BeatAPI Projects
 
+- **Kling 4.0 API Pricing Breakdown:** [beatapi.io/blog/kling-4-0-api-pricing](https://beatapi.io/blog/kling-4-0-api-pricing)
+- **Kling 4.0 Release Deep Dive:** [beatapi.io/blog/kling-4-release](https://beatapi.io/blog/kling-4-release)
 - **Live BeatAPI Model Page & Playground:** [beatapi.io/kling-v4-api](https://beatapi.io/kling-v4-api)
 - **Kling 4.0 Flash API:** [beatapi.io/kling-v4-flash-api](https://beatapi.io/kling-v4-flash-api)
 - **BeatAPI Model Directory:** [beatapi.io/models](https://beatapi.io/models)
